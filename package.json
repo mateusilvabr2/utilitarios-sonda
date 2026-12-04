@@ -1,1 +1,1 @@
-{"name":"utilitarios-sonda","private":true,"type":"module","scripts":{"test":"node --test tests/"}}
+{"name":"utilitarios-sonda","private":true,"type":"module","scripts":{"test":"node --test tests/*.mjs"}}
