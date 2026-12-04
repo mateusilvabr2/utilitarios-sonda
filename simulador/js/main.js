@@ -28,7 +28,7 @@ class App {
     this.saveT = 0;
     this.chegadaCooldown = 0;
     this.interacao = null;
-    audio.ligado = localStorage.getItem('onshore-ops-som') !== '0';
+    try { audio.ligado = localStorage.getItem('onshore-ops-som') !== '0'; } catch { audio.ligado = true; }
 
     document.addEventListener('modal', (e) => { this.input.bloqueado = e.detail; });
     addEventListener('keydown', (e) => this.tecla(e));
@@ -40,7 +40,7 @@ class App {
     let last = performance.now();
     const loop = (t) => { const dt = Math.min(0.05, (t - last) / 1000); last = t; this.frame(dt); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+    try { if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch { /* sandbox sem SW */ }
   }
 
   get field() { return fieldById(this.s.campo); }
@@ -116,7 +116,7 @@ class App {
   }
   salvar() { if (this.s) try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.s)); } catch { /* cota cheia */ } }
   somLigado() { return audio.ligado; }
-  alternarSom() { audio.ligado = !audio.ligado; localStorage.setItem('onshore-ops-som', audio.ligado ? '1' : '0'); }
+  alternarSom() { audio.ligado = !audio.ligado; try { localStorage.setItem('onshore-ops-som', audio.ligado ? '1' : '0'); } catch { /* sem storage */ } }
 
   // -------------------------------------------------------------------------
   // HUD
