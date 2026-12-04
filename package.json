@@ -1,1 +1,12 @@
-{"name":"utilitarios-sonda","private":true,"type":"module","scripts":{"test":"node --test tests/*.mjs"}}
+{
+  "name": "utilitarios-sonda",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.mjs",
+    "build:offline": "node tools/build-simulador-offline.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

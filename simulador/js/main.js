@@ -14,6 +14,13 @@ import { $, $$, esc, fmt, toast, bip, abrirModal, fecharModal, modalAberto, ICON
 const SAVE_KEY = 'onshore-ops-save-v1';
 const VELOCIDADES = [0, 1, 10, 60]; // minutos de jogo por segundo real
 
+// Instalação como app (PWA): depois de instalado, o jogo abre e roda sem internet.
+let promptInstalar = null;
+addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); promptInstalar = e; window.app?.atualizarInstalacao(); });
+addEventListener('appinstalled', () => { promptInstalar = null; window.app?.atualizarInstalacao(); toast('App instalado. Já dá para jogar sem internet.', 'ok'); });
+const modoApp = () => matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone === true;
+const ehIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
 class App {
   constructor() {
     this.canvas = $('#cena');
@@ -40,7 +47,12 @@ class App {
     let last = performance.now();
     const loop = (t) => { const dt = Math.min(0.05, (t - last) / 1000); last = t; this.frame(dt); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
-    try { if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch { /* sandbox sem SW */ }
+    try {
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+        navigator.serviceWorker.ready.then(() => { this.offlinePronto = true; this.atualizarInstalacao(); });
+      }
+    } catch { /* ambiente sem service worker */ }
   }
 
   get field() { return fieldById(this.s.campo); }
@@ -64,20 +76,48 @@ class App {
         <div class="difs">${Object.values(DIFICULDADES).map((d, i) => `<label class="dif"><input type="radio" name="dif" value="${d.id}" ${i === 0 ? 'checked' : ''}><span><b>${d.nome}</b><small>${d.desc}</small></span></label>`).join('')}</div>
         <button class="btn ${save ? 'ghost' : 'primary'} big">Assumir o Campo Massapê</button>
       </form>
+      <div class="instalar" data-instalar hidden></div>
       <div class="menu-foot"><button class="btn ghost" data-ajuda>Como jogar</button><span>Simulador educacional · campos e poços fictícios · não substitui procedimentos oficiais</span></div>
     </div>`;
     $('[data-cont]', menu)?.addEventListener('click', () => this.carregar(save));
     $('[data-ajuda]', menu).onclick = () => V.ajuda();
+    this.atualizarInstalacao();
     $('[data-novo]', menu).onsubmit = (e) => {
       e.preventDefault();
       const f = e.currentTarget;
-      if (save && !confirm('Iniciar um novo jogo substitui o progresso salvo. Continuar?')) return;
+      const btn = $('button', f);
+      if (save && !btn.dataset.confirmar) {
+        btn.dataset.confirmar = '1';
+        btn.textContent = 'Confirmar: apagar o progresso salvo e começar do zero';
+        btn.classList.add('danger');
+        return;
+      }
       const s = S.novoEstado({ nome: f.nome.value.trim() || 'Supervisor', dificuldade: f.dif.value });
       this.carregar(s, true);
     };
   }
 
   voltarMenu() { this.mostrarMenu(); }
+
+  atualizarInstalacao() {
+    const el = $('#menu [data-instalar]');
+    if (!el) return;
+    let html = '';
+    if (modoApp()) html = `<span class="ok">✓ Rodando como app instalado — funciona sem internet.</span>`;
+    else if (location.protocol === 'file:') html = `<span class="ok">✓ Versão arquivo único — roda sem internet neste aparelho.</span>`;
+    else if (promptInstalar) html = `<button class="btn primary" data-inst>Instalar no aparelho</button><span>Vira um app na tela inicial e funciona sem internet no campo.</span>`;
+    else if (ehIOS()) html = `<span>No iPhone/iPad: toque em <b>Compartilhar</b> → <b>Adicionar à Tela de Início</b> para jogar sem internet.</span>`;
+    else if (this.offlinePronto) html = `<span class="ok">✓ Jogo salvo neste navegador — abre mesmo sem internet.</span>`;
+    el.innerHTML = html;
+    el.hidden = !html;
+    $('[data-inst]', el)?.addEventListener('click', async () => {
+      if (!promptInstalar) return;
+      promptInstalar.prompt();
+      await promptInstalar.userChoice.catch(() => null);
+      promptInstalar = null;
+      this.atualizarInstalacao();
+    });
+  }
 
   carregar(s, novo = false) {
     this.s = s;
