@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0b0d10">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Onshore Ops">
+  <meta name="description" content="Onshore Operation Simulator — simulador de supervisão de operações de produção de petróleo em campos terrestres.">
+  <title>Onshore Operation Simulator</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <canvas id="cena" aria-label="Campo de petróleo em 3D"></canvas>
+  <div id="labels"></div>
+
+  <div id="hud" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="logo-mark"></span><span>ONSHORE<b>OPS</b></span></div>
+      <div class="kpi" id="k-oleo"></div>
+      <div class="kpi" id="k-gas"></div>
+      <div class="kpi" id="k-pocos"></div>
+      <div class="kpi hide-sm" id="k-efic"></div>
+      <div class="kpi hide-sm" id="k-sms"></div>
+      <div class="clock"><div id="relogio"></div><div id="speed" class="speed"></div></div>
+      <div class="perfil" id="perfil"></div>
+    </header>
+    <aside id="objetivo" class="objetivo"></aside>
+    <canvas id="minimapa" width="360" height="360" title="Mapa (M)"></canvas>
+    <div id="prompt" class="prompt" hidden></div>
+    <div id="velocimetro" class="velocimetro" hidden></div>
+    <nav id="dock" class="dock"></nav>
+    <div id="joy" class="joy" aria-hidden="true"><div class="knob"></div></div>
+    <button id="btn-veic" class="btn-veic" hidden>Entrar</button>
+    <button id="btn-acao" class="btn-acao" aria-label="Interagir">E</button>
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+  </div>
+
+  <div id="menu" class="menu"></div>
+  <div id="modal" class="modal" hidden></div>
+  <noscript>Este jogo precisa de JavaScript e WebGL.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "Onshore Operation Simulator",
+  "short_name": "Onshore Ops",
+  "description": "Simulador de supervisão de operações de produção de petróleo em campos terrestres.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b0d10",
+  "theme_color": "#0b0d10",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "./",
+  "categories": [
+    "education",
+    "games"
+  ]
+}
