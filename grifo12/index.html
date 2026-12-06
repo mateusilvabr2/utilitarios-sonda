@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grifo 12 — Tecnologia Aplicada à Operação</title>
+  <meta name="description" content="Tecnologia aplicada à operação. Plataformas independentes para campo, engenharia e integridade: PetroPad, PetroCalc e PetroSGI." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              bg: '#0B2538',           // Fundo Azul Petróleo oficial da logo
+              bgDark: '#071926',       // Variação mais profunda para contraste
+              surface: '#10324B',      // Cards e painéis
+              surfaceLight: '#153F5E', // Hover de cards
+              border: '#1D4D6E',       // Linhas e bordas sutis
+              orange: '#F36F16',       // Laranja oficial da Chave Grifo e "12"
+              orangeHover: '#D95B08',
+              muted: '#89A8BC'         // Azul acinzentado do subtítulo da logo
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Padrão sutil inspirado nos circuitos da logo */
+    .circuit-bg {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slide {
+      animation: fadeSlide 0.45s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-brand-bg text-slate-100 antialiased selection:bg-brand-orange selection:text-white">
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-brand-bg/95 backdrop-blur-md border-b border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <!-- Ícone Chave Grifo estilizado fiel à identidade da logo -->
+        <div class="w-10 h-10 rounded-xl bg-brand-surface border border-brand-border flex items-center justify-center shadow-inner group-hover:border-brand-orange transition-colors">
+          <svg class="w-6 h-6 text-brand-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-black text-xl tracking-tight text-white leading-none">
+            GRIFO <span class="text-brand-orange">12</span>
+          </div>
+          <div class="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-brand-muted mt-1">
+            Tecnologia Aplicada à Operação
+          </div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-200">
+        <a href="#preview" class="hover:text-brand-orange transition-colors">Demonstração</a>
+        <a href="#solucoes" class="hover:text-brand-orange transition-colors">Plataformas</a>
+        <a href="#sobre" class="hover:text-brand-orange transition-colors">A Empresa</a>
+        <a href="#contato" class="hover:text-brand-orange transition-colors">Contato</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Redes Sociais Topo -->
+        <div class="hidden sm:flex items-center gap-1.5 mr-1 text-brand-muted">
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 rounded-lg hover:bg-brand-surface hover:text-white transition-colors">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-2 rounded-lg hover:bg-brand-surface hover:text-white transition-colors">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          </a>
+        </div>
+        <a href="#solucoes" class="px-4 py-2 rounded-lg bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm transition-all shadow-lg shadow-orange-600/20">
+          Acessar Apps
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero + Banner Oficial + Carrossel de Prévia dos Apps -->
+  <section id="preview" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden circuit-bg border-b border-brand-border">
+    <div class="absolute top-12 left-1/2 -translate-x-1/2 w-[740px] h-[340px] bg-brand-orange/10 blur-[130px] rounded-full pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center max-w-3xl mx-auto">
+        <!-- Card com a Logomarca Oficial (caso você coloque logo-grifo12.jpeg na pasta) -->
+        <div class="mb-6 flex justify-center">
+          <img src="./logo-grifo12.jpeg" alt="Grifo 12 - Tecnologia Aplicada à Operação" onerror="this.style.display='none'" class="max-h-40 sm:max-h-48 w-auto rounded-2xl border border-brand-border shadow-2xl" />
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-surface border border-brand-border text-xs font-mono text-brand-orange mb-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          TECNOLOGIA APLICADA À OPERAÇÃO
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12]">
+          Engenharia digital para <span class="text-brand-orange">alta performance</span> em campo
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-brand-muted leading-relaxed">
+          Plataformas independentes para inspeção diária de poços, cálculos de engenharia e gestão da integridade operacional. Confira os sistemas em ação:
+        </p>
+      </div>
+
+      <!-- Seletor de Abas do Carrossel -->
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <button onclick="selecionarSlide(0)" id="tab-0" class="px-5 py-2.5 rounded-xl font-bold text-sm transition-all border bg-brand-orange text-white border-brand-orange shadow-lg">
+          1. PetroPad (Campo)
+        </button>
+        <button onclick="selecionarSlide(1)" id="tab-1" class="px-5 py-2.5 rounded-xl font-semibold text-sm transition-all border bg-brand-surface text-slate-200 border-brand-border hover:border-brand-orange/50">
+          2. PetroCalc (Engenharia)
+        </button>
+        <button onclick="selecionarSlide(2)" id="tab-2" class="px-5 py-2.5 rounded-xl font-semibold text-sm transition-all border bg-brand-surface text-slate-200 border-brand-border hover:border-brand-orange/50">
+          3. PetroSGI (Integridade)
+        </button>
+      </div>
+
+      <!-- Moldura de Navegador com Prévia Rolando (100% Dados Genéricos) -->
+      <div class="mt-8 max-w-4xl mx-auto rounded-2xl bg-brand-surface border border-brand-border shadow-2xl overflow-hidden" onmouseenter="pausarAutoplay()" onmouseleave="iniciarAutoplay()">
+        <!-- Barra Superior do Browser -->
+        <div class="bg-brand-bgDark px-4 py-3 border-b border-brand-border flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+          </div>
+          <div id="browser-url" class="px-4 py-1 rounded-md bg-brand-bg border border-brand-border font-mono text-xs text-slate-200 flex items-center gap-2">
+            <span class="text-emerald-400">🔒</span> https://pad.grifodoze.com.br
+          </div>
+          <a id="browser-link" href="https://pad.grifodoze.com.br" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-brand-orange hover:underline">
+            Abrir App ↗
+          </a>
+        </div>
+
+        <!-- Barra de Progresso -->
+        <div class="w-full h-1 bg-brand-bgDark">
+          <div id="carousel-progress" class="h-full bg-brand-orange transition-all duration-300" style="width: 33.3%"></div>
+        </div>
+
+        <!-- Conteúdo Dinâmico das Prévias -->
+        <div id="preview-stage" class="p-6 sm:p-8 min-h-[330px] bg-gradient-to-b from-brand-surface to-brand-bgDark">
+          <!-- Injetado via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cards dos 3 Produtos Independentes -->
+  <section id="solucoes" class="py-24 bg-brand-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-mono uppercase tracking-widest text-brand-orange font-semibold">Ecossistema Grifo 12</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-bold text-white">Acesso Direto às Plataformas</h2>
+        <p class="mt-4 text-brand-muted">
+          Cada solução opera em ambiente independente e dedicado, garantindo máxima disponibilidade e foco total na rotina operacional.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- PetroPad -->
+        <div class="rounded-2xl bg-brand-surface border border-brand-border hover:border-brand-orange transition-all p-8 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-lg bg-brand-orange/15 text-brand-orange font-mono text-xs font-bold">OPERAÇÃO DE CAMPO</span>
+              <span class="text-xs font-mono text-emerald-400">● Online</span>
+            </div>
+            <div class="font-mono text-xs text-brand-muted">pad.grifodoze.com.br</div>
+            <h3 class="text-2xl font-bold text-white mt-1">PetroPad</h3>
+            <p class="mt-3 text-slate-300 text-sm leading-relaxed">
+              Inspeção digital diária de poços com operação offline-first, fila inteligente de sincronização e geração instantânea de relatórios técnicos em PDF assinados.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-200 border-t border-brand-border pt-5">
+              <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> Roteiros BM, BCP, BCS e Surgentes</li>
+              <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> Funciona 100% sem sinal de internet</li>
+              <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> Envio automático de PDF para supervisão</li>
+            </ul>
+          </div>
+          <a href="https://pad.grifodoze.com.br" target="_blank" rel="noopener noreferrer" class="mt-8 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm transition-all shadow-lg shadow-orange-600/20">
+            Acessar PetroPad ↗
+          </a>
+        </div>
+
+        <!-- PetroCalc -->
+        <div class="rounded-2xl bg-brand-surface border border-brand-border hover:border-brand-orange transition-all p-8 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-lg bg-sky-400/15 text-sky-300 font-mono text-xs font-bold">ENGENHARIA & SONDAS</span>
+              <span class="text-xs font-mono text-emerald-400">● Online</span>
+            </div>
+            <div class="font-mono text-xs text-brand-muted">calc.grifodoze.com.br</div>
+            <h3 class="text-2xl font-bold text-white mt-1">PetroCalc</h3>
+            <p class="mt-3 text-slate-300 text-sm leading-relaxed">
+              Calculadora técnica de engenharia de poços para dimensionamento rápido de colunas, volumes anulares, deslocamento de bombas e parâmetros de intervenção.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-200 border-t border-brand-border pt-5">
+              <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> Capacidade interna e volume anular</li>
+              <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> Deslocamento teórico de bombas (BM/BCP)</li>
+              <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> Resultados instantâneos para equipes de campo</li>
+            </ul>
+          </div>
+          <a href="https://calc.grifodoze.com.br" target="_blank" rel="noopener noreferrer" class="mt-8 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-brand-bgDark hover:bg-brand-orange text-white border border-brand-border hover:border-brand-orange font-bold text-sm transition-all">
+            Acessar PetroCalc ↗
+          </a>
+        </div>
+
+        <!-- PetroSGI -->
+        <div class="rounded-2xl bg-brand-surface border border-brand-border hover:border-brand-orange transition-all p-8 flex flex-col justify-between shadow-xl">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="px-3 py-1 rounded-lg bg-emerald-400/15 text-emerald-300 font-mono text-xs font-bold">GESTÃO & INTEGRIDADE</span>
+              <span class="text-xs font-mono text-emerald-400">● Online</span>
+            </div>
+            <div class="font-mono text-xs text-brand-muted">sgi.grifodoze.com.br</div>
+            <h3 class="text-2xl font-bold text-white mt-1">PetroSGI</h3>
+            <p class="mt-3 text-slate-300 text-sm leading-relaxed">
+              Gestão da integridade de poços, controle de barreiras de segurança (CSB), rastreamento de anomalias e acompanhamento de planos de ação corretiva.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-200 border-t border-brand-border pt-5">
+              <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> Controle de integridade e barreiras</li>
+              <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> Gestão de pendências e prazos operacionais</li>
+              <li class="flex items-center gap-2"><span class="text-brand-orange font-bold">✓</span> Painel gerencial com indicadores de conformidade</li>
+            </ul>
+          </div>
+          <a href="https://sgi.grifodoze.com.br" target="_blank" rel="noopener noreferrer" class="mt-8 w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-brand-bgDark hover:bg-brand-orange text-white border border-brand-border hover:border-brand-orange font-bold text-sm transition-all">
+            Acessar PetroSGI ↗
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre & Contato -->
+  <section id="sobre" class="py-24 bg-brand-bgDark border-t border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-brand-orange font-semibold">Sobre a Grifo 12</span>
+          <h2 class="mt-2 text-3xl font-bold text-white">Tecnologia aplicada à operação</h2>
+          <p class="mt-4 text-brand-muted leading-relaxed">
+            A <strong class="text-white">Grifo 12</strong> une a robustez das ferramentas de campo com a agilidade da engenharia de software moderna. Desenvolvemos sistemas objetivos, confiáveis e resilientes para eliminar controles manuais e elevar a segurança operacional.
+          </p>
+
+          <!-- Canais Oficiais -->
+          <div class="mt-8 space-y-3">
+            <a href="mailto:contato@grifodoze.com.br" class="flex items-center gap-3.5 p-4 rounded-xl bg-brand-surface border border-brand-border hover:border-brand-orange transition-colors">
+              <span class="w-9 h-9 rounded-lg bg-brand-orange/15 text-brand-orange font-mono font-bold flex items-center justify-center">@</span>
+              <div>
+                <div class="text-xs text-brand-muted">E-mail Corporativo</div>
+                <div class="text-sm font-mono font-semibold text-white">contato@grifodoze.com.br</div>
+              </div>
+            </a>
+
+            <a href="https://wa.me/5571999999999?text=Ol%C3%A1%2C%20gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20Grifo%2012." target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-4 rounded-xl bg-brand-surface border border-brand-border hover:border-emerald-400 transition-colors">
+              <span class="w-9 h-9 rounded-lg bg-emerald-500/15 text-emerald-400 font-bold text-xs flex items-center justify-center">WA</span>
+              <div>
+                <div class="text-xs text-brand-muted">Atendimento Direto</div>
+                <div class="text-sm font-semibold text-white">WhatsApp Comercial Grifo 12</div>
+              </div>
+            </a>
+
+            <div class="grid grid-cols-2 gap-3 pt-2">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 p-3.5 rounded-xl bg-brand-surface border border-brand-border hover:border-brand-orange text-sm font-semibold text-white transition-colors">
+                LinkedIn ↗
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 p-3.5 rounded-xl bg-brand-surface border border-brand-border hover:border-brand-orange text-sm font-semibold text-white transition-colors">
+                Instagram ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div id="contato" class="rounded-2xl bg-brand-surface border border-brand-border p-8 shadow-xl">
+          <h3 class="text-xl font-bold text-white">Envie uma mensagem</h3>
+          <p class="text-sm text-brand-muted mt-1">Atendimento direto via <span class="font-mono text-slate-200">contato@grifodoze.com.br</span>.</p>
+
+          <form onsubmit="enviarContato(event)" class="mt-6 space-y-4">
+            <div>
+              <label for="nome" class="block text-xs font-medium text-slate-200 mb-1">Nome / Empresa</label>
+              <input type="text" id="nome" required placeholder="Seu nome ou empresa" class="w-full px-4 py-2.5 rounded-lg bg-brand-bgDark border border-brand-border text-white text-sm focus:outline-none focus:border-brand-orange" />
+            </div>
+            <div>
+              <label for="email" class="block text-xs font-medium text-slate-200 mb-1">E-mail para retorno</label>
+              <input type="email" id="email" required placeholder="voce@empresa.com.br" class="w-full px-4 py-2.5 rounded-lg bg-brand-bgDark border border-brand-border text-white text-sm focus:outline-none focus:border-brand-orange" />
+            </div>
+            <div>
+              <label for="produto" class="block text-xs font-medium text-slate-200 mb-1">Plataforma</label>
+              <select id="produto" class="w-full px-4 py-2.5 rounded-lg bg-brand-bgDark border border-brand-border text-white text-sm focus:outline-none focus:border-brand-orange">
+                <option value="Suíte Grifo 12">Suíte Completa Grifo 12</option>
+                <option value="PetroPad">PetroPad</option>
+                <option value="PetroCalc">PetroCalc</option>
+                <option value="PetroSGI">PetroSGI</option>
+              </select>
+            </div>
+            <div>
+              <label for="mensagem" class="block text-xs font-medium text-slate-200 mb-1">Mensagem</label>
+              <textarea id="mensagem" rows="3" required placeholder="Como podemos ajudar?" class="w-full px-4 py-2.5 rounded-lg bg-brand-bgDark border border-brand-border text-white text-sm focus:outline-none focus:border-brand-orange"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-orange hover:bg-brand-orangeHover text-white font-bold text-sm transition-all shadow-lg shadow-orange-600/20">
+              Enviar para contato@grifodoze.com.br
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-brand-border py-10 bg-brand-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-muted">
+      <div class="flex items-center gap-2">
+        <span class="font-black text-white">GRIFO <span class="text-brand-orange">12</span></span>
+        <span>•</span>
+        <span>© 2026 Grifo 12 — Tecnologia Aplicada à Operação.</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 font-mono">
+        <a href="mailto:contato@grifodoze.com.br" class="hover:text-white">contato@grifodoze.com.br</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">LinkedIn</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">Instagram</a>
+        <a href="https://wa.me/5571999999999" target="_blank" rel="noopener noreferrer" class="hover:text-white">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botão Flutuante WhatsApp -->
+  <a href="https://wa.me/5571999999999?text=Ol%C3%A1%2C%20vim%20pelo%20site%20grifodoze.com.br" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 flex items-center justify-center shadow-xl shadow-emerald-500/25 transition-transform hover:scale-105">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 15 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M8.53 7.33C8.37 7.33 8.1 7.39 7.87 7.64C7.65 7.89 7 8.5 7 9.71C7 10.93 7.89 12.1 8 12.27C8.14 12.44 9.76 14.94 12.25 16C12.84 16.27 13.3 16.42 13.66 16.53C14.25 16.72 14.79 16.69 15.22 16.63C15.7 16.56 16.68 16.03 16.89 15.45C17.1 14.87 17.1 14.38 17.04 14.27C16.97 14.17 16.81 14.11 16.56 14C16.31 13.86 15.09 13.26 14.87 13.18C14.64 13.1 14.5 13.06 14.31 13.3C14.15 13.55 13.67 14.11 13.53 14.27C13.38 14.44 13.24 14.46 13 14.34C12.74 14.21 11.94 13.95 11 13.11C10.26 12.45 9.77 11.64 9.62 11.39C9.5 11.15 9.61 11 9.73 10.89C9.84 10.78 10 10.6 10.1 10.45C10.23 10.31 10.27 10.2 10.35 10.04C10.43 9.87 10.39 9.73 10.33 9.61C10.27 9.5 9.77 8.26 9.56 7.77C9.36 7.29 9.16 7.35 9 7.34C8.86 7.34 8.7 7.33 8.53 7.33Z"/></svg>
+  </a>
+
+  <script>
+    // Dados 100% genéricos para demonstração pública (sem placas ou siglas proprietárias)
+    const slides = [
+      {
+        url: 'https://pad.grifodoze.com.br',
+        html: `
+          <div class="animate-slide space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-brand-border pb-4">
+              <div>
+                <span class="text-xs font-mono text-brand-orange uppercase">PetroPad • Inspeção Diária</span>
+                <h4 class="text-lg font-bold text-white">Setor Norte — Poço P-104 (Bombeio Mecânico)</h4>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-mono">✔ Sincronizado • PDF Gerado</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+              <div class="p-4 rounded-xl bg-brand-bgDark border border-brand-border">
+                <div class="text-brand-muted">Operador Responsável</div>
+                <div class="text-white font-semibold mt-1">Carlos Mendes (Mat. 1042)</div>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-bgDark border border-brand-border">
+                <div class="text-brand-muted">Pressão de Linha / Cabeça</div>
+                <div class="text-white font-mono font-semibold mt-1">14,5 kgf/cm² • Normal</div>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-bgDark border border-brand-border">
+                <div class="text-brand-muted">Integridade de Superfície</div>
+                <div class="text-emerald-400 font-semibold mt-1">Sem vazamentos • Aprovado</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-brand-bgDark/80 border border-brand-border flex items-center justify-between text-xs">
+              <span class="text-slate-200">Relatório assinado eletronicamente e enviado para a supervisão.</span>
+              <span class="font-mono text-brand-orange">checklist-P104.pdf</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        url: 'https://calc.grifodoze.com.br',
+        html: `
+          <div class="animate-slide space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-brand-border pb-4">
+              <div>
+                <span class="text-xs font-mono text-sky-300 uppercase">PetroCalc • Engenharia de Poços</span>
+                <h4 class="text-lg font-bold text-white">Dimensionamento de Coluna & Deslocamento BM</h4>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-sky-400/15 text-sky-300 border border-sky-400/30 text-xs font-mono">Cálculo Instantâneo</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+              <div class="p-4 rounded-xl bg-brand-bgDark border border-brand-border">
+                <div class="text-brand-muted">Coluna de Produção</div>
+                <div class="text-white font-mono font-semibold mt-1">2 7/8" (6,5 lb/pé) • 1.250 m</div>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-bgDark border border-brand-border">
+                <div class="text-brand-muted">Volume Interno Total</div>
+                <div class="text-brand-orange font-mono font-bold text-sm mt-1">24,85 bbl (3,95 m³)</div>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-bgDark border border-brand-border">
+                <div class="text-brand-muted">Vazão Teórica (100% Ef.)</div>
+                <div class="text-emerald-400 font-mono font-bold text-sm mt-1">42,6 m³/dia</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-brand-bgDark/80 border border-brand-border flex items-center justify-between text-xs">
+              <span class="text-slate-200">Parâmetros validados para operação de intervenção e teste de produção.</span>
+              <span class="font-mono text-sky-300">API 11AX / ISO</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        url: 'https://sgi.grifodoze.com.br',
+        html: `
+          <div class="animate-slide space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-brand-border pb-4">
+              <div>
+                <span class="text-xs font-mono text-emerald-300 uppercase">PetroSGI • Integridade & Barreiras</span>
+                <h4 class="text-lg font-bold text-white">Painel de Conformidade Operacional — Unidade Leste</h4>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-mono">98,4% Conformidade</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
+              <div class="p-4 rounded-xl bg-brand-bgDark border border-brand-border">
+                <div class="text-brand-muted">Poços Monitorados</div>
+                <div class="text-white font-mono font-bold text-sm mt-1">128 Ativos</div>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-bgDark border border-brand-border">
+                <div class="text-brand-muted">Barreiras de Segurança</div>
+                <div class="text-emerald-400 font-semibold mt-1">100% Íntegras (Dupla Barreira)</div>
+              </div>
+              <div class="p-4 rounded-xl bg-brand-bgDark border border-brand-border">
+                <div class="text-brand-muted">Planos de Ação Abertos</div>
+                <div class="text-brand-orange font-mono font-semibold mt-1">02 em andamento (No prazo)</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl bg-brand-bgDark/80 border border-brand-border flex items-center justify-between text-xs">
+              <span class="text-slate-200">Rastreabilidade completa de inspeções, testes de estanqueidade e auditorias.</span>
+              <span class="font-mono text-emerald-300">SGIP Ready</span>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    let currentSlide = 0;
+    let slideInterval;
+
+    function setSlide(index) {
+      currentSlide = index;
+      const stage = document.getElementById('preview-stage');
+      const urlEl = document.getElementById('browser-url');
+      const linkEl = document.getElementById('browser-link');
+      const progressEl = document.getElementById('carousel-progress');
+
+      stage.innerHTML = slides[index].html;
+      urlEl.innerHTML = `<span class="text-emerald-400">🔒</span> ${slides[index].url}`;
+      linkEl.href = slides[index].url;
+      progressEl.style.width = `${((index + 1) / slides.length) * 100}%`;
+
+      slides.forEach((_, i) => {
+        const tab = document.getElementById(`tab-${i}`);
+        if (i === index) {
+          tab.className = 'px-5 py-2.5 rounded-xl font-bold text-sm transition-all border bg-brand-orange text-white border-brand-orange shadow-lg';
+        } else {
+          tab.className = 'px-5 py-2.5 rounded-xl font-semibold text-sm transition-all border bg-brand-surface text-slate-200 border-brand-border hover:border-brand-orange/50';
+        }
+      });
+    }
+
+    // Clique manual na aba: troca o slide e reinicia o timer,
+    // evitando que o autoplay pule para o próximo logo em seguida.
+    function selecionarSlide(index) {
+      setSlide(index);
+      iniciarAutoplay();
+    }
+
+    function iniciarAutoplay() {
+      clearInterval(slideInterval);
+      slideInterval = setInterval(() => {
+        setSlide((currentSlide + 1) % slides.length);
+      }, 4500);
+    }
+
+    function pausarAutoplay() {
+      clearInterval(slideInterval);
+    }
+
+    function enviarContato(e) {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value;
+      const email = document.getElementById('email').value;
+      const produto = document.getElementById('produto').value;
+      const mensagem = document.getElementById('mensagem').value;
+      const subject = encodeURIComponent(`[Grifo 12] ${produto} — ${nome}`);
+      const body = encodeURIComponent(`Nome: ${nome}\nE-mail: ${email}\nPlataforma: ${produto}\n\nMensagem:\n${mensagem}`);
+      window.location.href = `mailto:contato@grifodoze.com.br?subject=${subject}&body=${body}`;
+    }
+
+    setSlide(0);
+    iniciarAutoplay();
+  </script>
+</body>
+</html>
