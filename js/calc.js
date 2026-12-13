@@ -148,7 +148,9 @@ export function bombaTriplex(camisaIn, cursoIn, cursosMin, realBblMin) {
 // Duplex: volume por curso = 2 × [π/4·D²·L + π/4·(D² − d²)·L] (in³), × 0,0001031 → bbl
 export function bombaDuplex(camisaIn, cursoIn, hasteIn, cursosMin, realBblMin) {
   if (!req(camisaIn, cursoIn, hasteIn, cursosMin)) return null;
-  const cuIn3 = (PI * camisaIn ** 2 / 4 * cursoIn + PI * (camisaIn ** 2 - hasteIn ** 2) * cursoIn / 4) * 2;
+  // A planilha usa 3.1416 (não PI()) nesta fórmula; mantém-se igual para fidelidade.
+  const PI_PLANILHA = 3.1416;
+  const cuIn3 = (PI_PLANILHA * camisaIn ** 2 / 4 * cursoIn + PI_PLANILHA * (camisaIn ** 2 - hasteIn ** 2) * cursoIn / 4) * 2;
   const porCurso = cuIn3 * 0.0001031;
   const teorica = cursosMin * porCurso;
   return {
