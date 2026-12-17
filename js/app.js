@@ -32,6 +32,7 @@ function renderHome() {
       <p class="sub">Cálculos de campo — funciona offline.</p>
     </header>
     <main>${grupos}
+      <p class="rodape"><a href="petrosign/" style="color:var(--accent);font-weight:700">✍ PetroSign</a> — assine documentos PDF ou foto no celular.</p>
       <p class="rodape">Para instalar: no celular, use “Adicionar à tela inicial”; no computador, use o ícone de instalar no navegador.</p>
     </main>`;
 }
