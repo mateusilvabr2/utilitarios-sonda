@@ -1,8 +1,8 @@
 // Service worker: guarda o app inteiro no primeiro acesso e serve do cache depois (funciona offline).
-const VERSAO = 'utilitarios-sonda-v2';
+const VERSAO = 'utilitarios-sonda-v3';
 const ARQUIVOS = [
   './', './index.html', './css/style.css', './js/app.js', './js/calc.js',
-  './js/modulos.js', './js/format.js', './js/data.js', './manifest.webmanifest',
+  './js/modulos.js', './js/format.js', './js/data.js', './js/termos.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
 ];
 

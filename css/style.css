@@ -202,3 +202,32 @@ td:first-child, th:first-child { text-align: left; }
 @media (prefers-reduced-motion: reduce) {
   .card, .campo input, .campo select, .aba { transition: none; }
 }
+
+/* Tela de aceite dos termos de uso */
+.aceite h3 { margin-bottom: 10px; }
+.resumo { margin: 0 0 14px; padding-left: 1.2em; color: var(--ink-2); display: grid; gap: 6px; }
+.termos { border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); margin-bottom: 16px; }
+.termos summary { cursor: pointer; padding: 12px 14px; min-height: 44px; font-weight: 700; color: var(--accent); }
+.termos .termos-texto { padding: 0 14px 14px; max-height: 50vh; overflow-y: auto; }
+.termos-texto { font-size: 0.92rem; color: var(--ink-2); }
+.termos-texto h3 { color: var(--ink); margin-bottom: 4px; }
+.termos-texto h4 { margin: 16px 0 6px; }
+.termos-texto p, .termos-texto ul { margin: 0 0 8px; }
+.termos-texto ul { padding-left: 1.2em; }
+.termos-texto a, .usuario a { color: var(--accent); }
+.termos-meta { color: var(--ink-3); font-size: 0.82rem; }
+.check { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 14px; font-size: 0.92rem; color: var(--ink-2); cursor: pointer; }
+.check input { width: 22px; height: 22px; flex: none; margin: 1px 0 0; accent-color: var(--accent); }
+.botao {
+  width: 100%; min-height: 48px; border: 0; border-radius: var(--radius-sm);
+  background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 800; cursor: pointer;
+}
+.botao:hover:not(:disabled) { background: var(--accent-hover); }
+.botao:disabled { opacity: 0.45; cursor: not-allowed; }
+.botao:focus-visible, .check input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#aceite-erro { margin-bottom: 12px; }
+.lembrete { margin: 12px 0 0; color: var(--ink-3); font-size: 0.8rem; }
+.link { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; }
+#form-aceite { grid-template-columns: 1fr; gap: 6px; }
+[hidden] { display: none !important; }
+#aceite-nome { font-family: Inter, system-ui, sans-serif; }
