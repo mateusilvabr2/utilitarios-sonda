@@ -1,0 +1,92 @@
+// Tipos: BM, BCP, BCS, GL (produtores), INJ (injetor de água), COMP (poço em completação com a sonda).
+// Campos terrestres (fictícios), inspirados nos campos maduros do Recôncavo Baiano.
+// Coordenadas em metros (x = leste, z = sul). Produção de óleo em bbl/d; RGO em m³/m³.
+
+const W = (id, tipo, x, z, potencial, extra = {}) => ({ id, tipo, x, z, potencial, ...extra });
+
+export const FIELDS = [
+  {
+    id: 'massape',
+    nome: 'Campo Massapê',
+    area: 'Área Operacional Norte — Recôncavo (fictício)',
+    nivel: 1,
+    descricao: 'Campo maduro com poços de baixa vazão e BSW elevado. BM, BCP e BCS, um poço de gas lift e um injetor.',
+    base: { x: -10, z: 150 },
+    estacao: { x: 50, z: 10 },
+    wells: [
+      W('MSP-01', 'BM', -110, -30, 34, { bsw: 0.72, rgo: 40, prof: 780 }),
+      W('MSP-02', 'BM', -165, 55, 28, { bsw: 0.65, rgo: 35, prof: 720 }),
+      W('MSP-03', 'BCP', -55, -105, 52, { bsw: 0.70, rgo: 25, prof: 650 }),
+      W('MSP-04', 'BM', 30, -150, 22, { bsw: 0.80, rgo: 30, prof: 900 }),
+      W('MSP-05', 'BCP', 125, -115, 18, { bsw: 0.75, rgo: 20, prof: 620 }),
+      W('MSP-06', 'BM', 185, -20, 26, { bsw: 0.60, rgo: 55, prof: 840 }),
+      W('MSP-07', 'BCS', 175, 75, 46, { bsw: 0.85, rgo: 15, prof: 1050 }),
+      W('MSP-08', 'BCS', 95, 150, 60, { bsw: 0.82, rgo: 18, prof: 1100 }),
+      W('MSP-09', 'GL', -125, 150, 40, { bsw: 0.55, rgo: 120, prof: 1200 }),
+      W('MSP-10I', 'INJ', -40, 40, 0, { injecao: 180 }),
+      W('MSP-11', 'COMP', -165, -115, 0, { prof: 760 }),
+    ],
+    // poço usado por cada tipo de missão neste campo
+    alvos: { BCP: 'MSP-03', BCP2: 'MSP-05', BM: 'MSP-01', BM2: 'MSP-04', BCS: 'MSP-08', GL: 'MSP-09', LINHA: 'MSP-06' },
+    sonda: 'MSP-11',
+    munck: 'MSP-04',
+  },
+  {
+    id: 'sapucaia',
+    nome: 'Campo Sapucaia',
+    area: 'Área Operacional Centro — Recôncavo (fictício)',
+    nivel: 3,
+    descricao: 'Campo com projeto de injeção de água, mais poços de gas lift e BCS de maior vazão.',
+    base: { x: 0, z: 190 },
+    estacao: { x: -20, z: 0 },
+    wells: [
+      W('SAP-01', 'BM', -150, -60, 30, { bsw: 0.70, rgo: 45, prof: 900 }),
+      W('SAP-02', 'BM', -200, 40, 24, { bsw: 0.68, rgo: 40, prof: 880 }),
+      W('SAP-03', 'BCP', -90, -150, 48, { bsw: 0.74, rgo: 22, prof: 700 }),
+      W('SAP-04', 'BCP', 20, -190, 36, { bsw: 0.79, rgo: 20, prof: 720 }),
+      W('SAP-05', 'BCS', 130, -150, 85, { bsw: 0.88, rgo: 15, prof: 1250 }),
+      W('SAP-06', 'BCS', 200, -40, 70, { bsw: 0.86, rgo: 15, prof: 1200 }),
+      W('SAP-07', 'GL', 190, 80, 55, { bsw: 0.60, rgo: 140, prof: 1400 }),
+      W('SAP-08', 'GL', 120, 160, 50, { bsw: 0.58, rgo: 130, prof: 1380 }),
+      W('SAP-09', 'BM', -120, 120, 20, { bsw: 0.66, rgo: 35, prof: 760 }),
+      W('SAP-10', 'BM', -60, 80, 26, { bsw: 0.71, rgo: 38, prof: 810 }),
+      W('SAP-11I', 'INJ', 60, -70, 0, { injecao: 320 }),
+      W('SAP-12I', 'INJ', -60, -60, 0, { injecao: 260 }),
+      W('SAP-13I', 'INJ', 80, 70, 0, { injecao: 240 }),
+      W('SAP-14', 'COMP', -200, -150, 0, { prof: 900 }),
+    ],
+    alvos: { BCP: 'SAP-03', BCP2: 'SAP-04', BM: 'SAP-01', BM2: 'SAP-09', BCS: 'SAP-05', GL: 'SAP-07', LINHA: 'SAP-06' },
+    sonda: 'SAP-14',
+    munck: 'SAP-09',
+  },
+  {
+    id: 'candeal',
+    nome: 'Campo Candeal',
+    area: 'Área Operacional Sul — Recôncavo (fictício)',
+    nivel: 4,
+    descricao: 'Campo extenso, poços profundos e maior criticidade: BCS de alta potência, gas lift e injeção.',
+    base: { x: -200, z: 180 },
+    estacao: { x: 0, z: 0 },
+    wells: [
+      W('CDL-01', 'BCS', -170, -110, 95, { bsw: 0.90, rgo: 12, prof: 1500 }),
+      W('CDL-02', 'BCS', 160, -150, 110, { bsw: 0.91, rgo: 12, prof: 1550 }),
+      W('CDL-03', 'GL', 230, 20, 65, { bsw: 0.62, rgo: 160, prof: 1600 }),
+      W('CDL-04', 'GL', 150, 170, 58, { bsw: 0.64, rgo: 150, prof: 1580 }),
+      W('CDL-05', 'BM', -230, -10, 32, { bsw: 0.72, rgo: 40, prof: 950 }),
+      W('CDL-06', 'BM', -90, -200, 28, { bsw: 0.70, rgo: 42, prof: 980 }),
+      W('CDL-07', 'BCP', 40, -230, 44, { bsw: 0.76, rgo: 24, prof: 760 }),
+      W('CDL-08', 'BCP', -60, 140, 38, { bsw: 0.78, rgo: 22, prof: 740 }),
+      W('CDL-09', 'BM', 60, 230, 24, { bsw: 0.69, rgo: 36, prof: 900 }),
+      W('CDL-10', 'BCS', -250, 90, 75, { bsw: 0.87, rgo: 16, prof: 1350 }),
+      W('CDL-11I', 'INJ', -80, -80, 0, { injecao: 400 }),
+      W('CDL-12I', 'INJ', 90, -60, 0, { injecao: 380 }),
+      W('CDL-13I', 'INJ', 90, 90, 0, { injecao: 350 }),
+      W('CDL-14', 'COMP', -170, -240, 0, { prof: 1000 }),
+    ],
+    alvos: { BCP: 'CDL-07', BCP2: 'CDL-08', BM: 'CDL-05', BM2: 'CDL-06', BCS: 'CDL-01', GL: 'CDL-03', LINHA: 'CDL-09' },
+    sonda: 'CDL-14',
+    munck: 'CDL-06',
+  },
+];
+
+export const fieldById = (id) => FIELDS.find((f) => f.id === id) || FIELDS[0];

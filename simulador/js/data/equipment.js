@@ -1,0 +1,75 @@
+// Métodos de elevação artificial: componentes, princípios e desafios típicos.
+
+export const METODOS = {
+  BCP: {
+    nome: 'Bombeio por Cavidades Progressivas',
+    sigla: 'BCP',
+    principio: 'Um rotor helicoidal metálico gira dentro de um estator de elastômero, formando cavidades seladas que avançam continuamente da sucção para a descarga. A rotação é transmitida da superfície pela coluna de hastes.',
+    componentes: [
+      ['Cabeçote de acionamento', 'Sustenta a carga axial da coluna de hastes (rolamento de escora), transmite a rotação à haste polida e incorpora o sistema de freio anti-reversão.'],
+      ['Motor elétrico', 'Motor de indução trifásico; partida direta, soft-starter ou inversor de frequência para ajuste de rotação.'],
+      ['Redutor / transmissão', 'Polias e correias (ou redutor de engrenagens) que adequam a rotação do motor à rotação de operação da bomba.'],
+      ['Haste polida', 'Haste de superfície que atravessa a caixa de vedação (stuffing box) e é presa ao cabeçote pelo grampo.'],
+      ['Coluna de hastes', 'Transmite torque e sustenta o rotor. Sujeita a torção, fadiga e desgaste por contato com o tubo.'],
+      ['Bomba de fundo', 'Conjunto rotor + estator ancorado na coluna de produção.'],
+      ['Estator', 'Tubo com elastômero moldado; desgaste, inchamento (aromáticos/temperatura) ou queima por operação a seco reduzem a eficiência.'],
+      ['Rotor', 'Hélice cromada que gira com interferência dentro do estator.'],
+    ],
+    desafios: ['Falha da bomba (desgaste/inchamento do estator)', 'Rompimento ou desconexão de haste', 'Reversão de rotação (backspin) na parada', 'Sobrecarga/torque elevado', 'Travamento por areia', 'Perda de eficiência volumétrica'],
+  },
+  BM: {
+    nome: 'Bombeio Mecânico',
+    sigla: 'BM',
+    principio: 'A unidade de bombeio converte o movimento rotativo do motor em movimento alternativo, transmitido pela coluna de hastes à bomba de fundo (pistão com válvula de passeio e camisa com válvula de pé).',
+    componentes: [
+      ['Unidade de bombeio (cavalo mecânico)', 'Estrutura com poste (samson post), balancim, cabeça do cavalo, biela, manivela e contrapesos.'],
+      ['Motor e caixa de redução', 'Motor elétrico (ou a combustão) aciona a caixa redutora por correias; a manivela gira no eixo de baixa rotação.'],
+      ['Balancim', 'Viga apoiada no mancal central que oscila e transmite o movimento à cabeça do cavalo.'],
+      ['Cabeça do cavalo', 'Extremidade curva do balancim que mantém o cabresto (bridle) alinhado com o poço.'],
+      ['Contrapesos', 'Balanceiam a carga das hastes + fluido, reduzindo o torque na caixa redutora.'],
+      ['Haste polida e cabresto', 'Haste polida presa à barra carreadora; atravessa a caixa de vedação.'],
+      ['Coluna de hastes', 'Hastes API 11B em uma ou mais seções (taper) até a bomba.'],
+      ['Bomba de fundo', 'Camisa, pistão, válvula de passeio (no pistão) e válvula de pé (na sucção).'],
+    ],
+    desafios: ['Falha mecânica (caixa redutora, mancais, correias)', 'Desbalanceamento', 'Pancada de fluido / interferência de gás', 'Vazamento em válvulas da bomba', 'Rompimento de hastes', 'Parafina'],
+  },
+  BCS: {
+    nome: 'Bombeio Centrífugo Submerso',
+    sigla: 'BCS',
+    principio: 'Um motor elétrico de fundo aciona uma bomba centrífuga de múltiplos estágios. A energia chega por cabo elétrico a partir de quadro de comando ou inversor de frequência (VSD) na superfície.',
+    componentes: [
+      ['Motor elétrico de fundo', 'Motor de indução trifásico refrigerado pelo fluido que passa por sua carcaça.'],
+      ['Protetor (selo)', 'Equaliza pressão e isola o óleo do motor do fluido do poço; absorve o empuxo axial.'],
+      ['Admissão / separador de gás', 'Entrada do fluido na bomba; o separador reduz a fração de gás livre.'],
+      ['Bomba centrífuga', 'Estágios de impelidor + difusor; altura de elevação proporcional ao número de estágios.'],
+      ['Cabo elétrico', 'Cabo trifásico (redondo/chato) fixado à coluna até a superfície.'],
+      ['Quadro de comando', 'Proteções de sobrecorrente, subcorrente, desequilíbrio e registro de corrente (carta amperimétrica).'],
+      ['Inversor de frequência (VSD)', 'Varia a frequência e, portanto, a rotação e a vazão da bomba.'],
+      ['Sensor de fundo', 'Pressão de intake (PIP), temperatura do motor e vibração.'],
+    ],
+    desafios: ['Sobrecarga (sobrecorrente)', 'Falha elétrica / baixa isolação', 'Aquecimento do motor', 'Perda de desempenho (desgaste, gás, areia)', 'Subcorrente / bloqueio por gás'],
+  },
+  GL: {
+    nome: 'Gas Lift',
+    sigla: 'GL',
+    principio: 'Gás é injetado no anular e entra na coluna de produção por válvulas instaladas em mandris, reduzindo a densidade da coluna de fluido e permitindo o escoamento até a superfície (contínuo ou intermitente).',
+    componentes: [
+      ['Sistema de injeção de gás', 'Compressores e rede de gás de injeção até o poço.'],
+      ['Linha de injeção', 'Linha de superfície com medição e choke/válvula de controle até o anular.'],
+      ['Válvulas de gas lift', 'Válvulas de descarga e operadora assentadas em mandris de bolsa lateral.'],
+      ['Mandris', 'Componentes da coluna que alojam as válvulas; recuperáveis por slickline.'],
+      ['Controle de pressão', 'Pressão de injeção no revestimento limitada pela integridade do poço (pressão máxima admissível no anular).'],
+    ],
+    desafios: ['Falha de injeção (compressão/suprimento)', 'Instabilidade de produção (golfadas/heading)', 'Injeção multiponto', 'Problemas de pressão no anular'],
+  },
+  INJ: {
+    nome: 'Poço injetor de água',
+    sigla: 'INJ',
+    principio: 'Injeta água tratada no reservatório para manutenção de pressão (recuperação secundária).',
+    componentes: [
+      ['Árvore de injeção', 'Válvulas de bloqueio e de controle de vazão.'],
+      ['Linha de injeção', 'Linha de água pressurizada a partir da estação de injeção.'],
+    ],
+    desafios: ['Queda de injetividade', 'Vazamentos em linha', 'Integridade do revestimento'],
+  },
+};
