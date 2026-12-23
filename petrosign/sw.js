@@ -1,6 +1,6 @@
 // Service worker do PetroSign: guarda o app inteiro (inclui leitor/gerador de PDF) e serve do cache.
 // Também recebe arquivos enviados pelo "Compartilhar" do celular (share_target).
-const VERSAO = 'petrosign-v1';
+const VERSAO = 'petrosign-v2';
 const RECEBIDO = 'petrosign-recebido';
 const ARQUIVOS = [
   './', './index.html', './css/sign.css', './manifest.webmanifest',

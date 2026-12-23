@@ -1,5 +1,5 @@
 // Monta a imagem final da assinatura: rubrica + (opcional) carimbo com nome, função, matrícula e data.
-export function comporCarimbo(rub, { nome, funcao, matricula, dataHora, hash, cor = '#111827' }) {
+export function comporCarimbo(rub, { nome, funcao, matricula, dataHora, cor = '#111827' }) {
   const W = Math.max(rub.width + 40, 640);
   const fonte = (px, peso = 400, mono = false) => `${peso} ${px}px ${mono ? 'ui-monospace, "JetBrains Mono", Menlo, monospace' : 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'}`;
   const medir = document.createElement('canvas').getContext('2d');
@@ -14,10 +14,6 @@ export function comporCarimbo(rub, { nome, funcao, matricula, dataHora, hash, co
     { t: `${funcao} · Mat. ${matricula}`, px: ajustar(`${funcao} · Mat. ${matricula}`, 28, 500), peso: 500, a: 0.9 },
     { t: `Assinado em ${dataHora}`, px: ajustar(`Assinado em ${dataHora}`, 24, 400), peso: 400, a: 0.8 },
   ];
-  if (hash) {
-    const t = `SHA-256 do original: ${hash.slice(0, 16)}`;
-    linhas.push({ t, px: ajustar(t, 20, 400, true), peso: 400, a: 0.65, mono: true });
-  }
   const gap = 8;
   const alturaTexto = linhas.reduce((s, l) => s + l.px * 1.25, 0);
   const H = 10 + rub.height + 14 + alturaTexto + gap + 8;
