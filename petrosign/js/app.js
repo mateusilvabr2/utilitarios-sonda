@@ -3,7 +3,7 @@
 import { PERFIS, desenharRubrica, rubricaParaCanvas, compactar, descompactar } from './signature.js';
 import { comporCarimbo } from './carimbo.js';
 import { retanguloNaPagina, conter } from './geom.js';
-import { esc, nomeArquivoAssinado, validarPerfil } from './util.js';
+import { esc, sha256Hex, nomeArquivoAssinado, validarPerfil } from './util.js';
 
 const app = document.getElementById('app');
 const $ = (sel, raiz = app) => raiz.querySelector(sel);
@@ -28,13 +28,13 @@ const estado = {
     const r = lerLS(CHAVE_RUBRICA);
     return r && Array.isArray(r.tracos) && r.tracos.length ? { ...r, tracos: descompactar(r.tracos) } : null;
   })(),
-  doc: null,            // { nome, bytes, pdf, paginas }
+  doc: null,            // { nome, bytes, hash, pdf, paginas }
   pagina: 0,
   colocacoes: [],       // { id, pagina, tipo, xf, yf, wf }
   sel: null,
   imgs: null,           // { completa:{url,aspecto}, rubrica:{url,aspecto} }
   rubCanvas: null,
-  resultado: null,      // { blob, url, nome, qtd }
+  resultado: null,      // { blob, url, nome, hash, qtd }
   erro: '',
 };
 let seq = 1;
@@ -247,7 +247,7 @@ async function prepararImagens() {
   const r = estado.rubrica;
   const rub = rubricaParaCanvas(r.tracos, { modo: r.modo, cor: r.cor, espessura: r.espessura });
   estado.rubCanvas = rub;
-  const completa = comporCarimbo(rub, { ...estado.perfil, dataHora: dataHoraAgora(), cor: r.cor });
+  const completa = comporCarimbo(rub, { ...estado.perfil, dataHora: dataHoraAgora(), hash: estado.doc?.hash, cor: r.cor });
   if (estado.imgs) Object.values(estado.imgs).forEach((i) => URL.revokeObjectURL(i.url));
   estado.imgs = {};
   for (const [tipo, c] of Object.entries({ completa, rubrica: rub })) {
@@ -275,13 +275,14 @@ async function carregarArquivo(file) {
   estado.erro = '';
   try {
     const buf = new Uint8Array(await file.arrayBuffer());
+    const hash = await sha256Hex(buf);
     const ehPdf = buf[0] === 0x25 && buf[1] === 0x50 && buf[2] === 0x44 && buf[3] === 0x46; // "%PDF"
     if (!ehPdf && !/^image\//.test(file.type)) throw new Error('Formato não suportado. Use PDF ou foto (JPG/PNG).');
     const bytes = ehPdf ? buf : await imagemParaPdf(file);
     const lib = await pdfjs();
     const pdf = await lib.getDocument({ data: bytes.slice() }).promise;
     if (estado.doc?.pdf) estado.doc.pdf.destroy();
-    estado.doc = { nome: file.name || 'documento.pdf', bytes, pdf, paginas: pdf.numPages };
+    estado.doc = { nome: file.name || 'documento.pdf', bytes, hash, pdf, paginas: pdf.numPages };
     estado.colocacoes = []; estado.sel = null; estado.pagina = pdf.numPages - 1; estado.resultado = null;
     await prepararImagens();
     adicionarColocacao('completa');
@@ -482,7 +483,7 @@ async function telaDoc() {
       <button class="btn pequeno" id="todas" type="button">Rubricar todas as páginas</button>
     </div>
     <p class="dica" id="contagem"></p>
-    <p class="nota">O carimbo traz nome, função, matrícula, data/hora do aparelho.</p>`,
+    <p class="nota">O carimbo traz nome, função, matrícula, data/hora do aparelho e o código SHA-256 do arquivo original, para conferência. É uma <b>assinatura eletrônica simples</b>.</p>`,
     '<button class="btn principal" id="gerar" type="button">Gerar PDF assinado</button>');
 
   $('#trocar').addEventListener('click', () => { estado.doc = null; estado.colocacoes = []; estado.sel = null; estado.erro = ''; telaDoc(); });
@@ -530,7 +531,7 @@ async function gerar() {
     await prepararImagens(); // refaz o carimbo com a data/hora de agora
     const agora = dataHoraAgora();
     const r = estado.rubrica;
-    const fontes = { rubrica: estado.rubCanvas, completa: comporCarimbo(estado.rubCanvas, { ...estado.perfil, dataHora: agora, cor: r.cor }) };
+    const fontes = { rubrica: estado.rubCanvas, completa: comporCarimbo(estado.rubCanvas, { ...estado.perfil, dataHora: agora, hash: estado.doc.hash, cor: r.cor }) };
     const emb = {};
     for (const tipo of new Set(estado.colocacoes.map((c) => c.tipo))) {
       const c = fontes[tipo];
@@ -548,7 +549,7 @@ async function gerar() {
     if (estado.resultado) URL.revokeObjectURL(estado.resultado.url);
     estado.resultado = {
       blob, url: URL.createObjectURL(blob), nome: nomeArquivoAssinado(estado.doc.nome),
-      qtd: estado.colocacoes.length,
+      hash: await sha256Hex(out), qtd: estado.colocacoes.length,
     };
     ir('pronto');
   } catch (e) {
@@ -570,6 +571,7 @@ function telaPronto() {
       <div class="resumo">
         <span><b>${esc(r.nome)}</b></span>
         <span>${r.qtd} assinatura(s) · ${(r.blob.size / 1024).toFixed(0)} KB</span>
+        <span class="mono" style="font-size:.74rem;overflow-wrap:anywhere">SHA-256: ${esc(r.hash)}</span>
       </div>
       <div class="linha-btn">
         <button class="btn principal" id="compartilhar" type="button">📤 ${podeCompartilhar ? 'Enviar (WhatsApp, e-mail…)' : 'Baixar PDF'}</button>
@@ -585,6 +587,19 @@ function telaPronto() {
         : 'Este navegador não anexa arquivo sozinho: baixe o PDF e anexe no e-mail ou WhatsApp.'}
         Os atalhos de <b>E-mail</b> e <b>WhatsApp</b> só abrem a conversa — anexe o PDF baixado.</p>
       <div id="aviso"></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Precisa de mais validade?</h3>
+      <p class="sub">O PetroSign gera <b>assinatura eletrônica simples</b>. Para um nível maior (avançada), assine também com o <b>gov.br</b>: é gratuito e exige conta nível Prata ou Ouro.</p>
+      <ol class="sub" style="margin:8px 0 0 18px;padding:0">
+        <li>Baixe o PDF assinado aqui.</li>
+        <li>Abra o Assinador gov.br e envie esse PDF.</li>
+        <li>Posicione a assinatura gov.br e baixe o arquivo final.</li>
+      </ol>
+      <div class="linha-btn">
+        <a class="btn pequeno" href="https://assinador.iti.br" target="_blank" rel="noopener">Assinar no gov.br ↗</a>
+        <a class="btn pequeno" href="https://validar.iti.gov.br" target="_blank" rel="noopener">Validar assinatura ↗</a>
+      </div>
     </div>
     <div class="linha-btn">
       <button class="btn" id="voltar-doc" type="button">← Ajustar posição</button>

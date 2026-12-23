@@ -6,7 +6,7 @@ Assinatura rápida de documentos (PDF ou foto), 100% no aparelho — nada é env
 
 - `js/signature.js` — motor da rubrica (limpeza, reamostragem, suavização, largura por velocidade). Sem DOM, testado em `tests/petrosign.test.mjs`.
 - `js/geom.js` — converte a posição na tela para coordenadas do PDF (inclui páginas rotacionadas).
-- `js/carimbo.js` — monta a imagem final (rubrica + nome/função/matrícula/data).
+- `js/carimbo.js` — monta a imagem final (rubrica + nome/função/matrícula/data/SHA-256 do original).
 - `vendor/` — `pdf.js` (leitura/prévia) e `pdf-lib` (escrita), copiados do npm para funcionar offline. Licenças incluídas.
 - `sw.js` — cache offline e `share_target` (receber PDF/foto pelo "Compartilhar" do celular). **Ao mudar qualquer arquivo, aumente `VERSAO`.**
 
